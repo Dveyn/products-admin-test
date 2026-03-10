@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# Aiti Guru - тестовое задание
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Небольшое веб-приложение для управления списком товаров: авторизация, просмотр, поиск, сортировка и добавление позиций. Реализовано в рамках тестового задания, максимально приближенного к типичным задачам административных систем с таблицами и формами.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## О проекте
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Приложение загружает список товаров из внешнего API, отображает их в таблице и позволяет пользователю искать по запросу, сортировать по столбцам и добавлять новые позиции. Перед работой с товарами требуется войти в систему через форму авторизации.
 
-## Expanding the ESLint configuration
+Визуальное оформление соответствует макету в Figma (экран входа и страница с товарами). Ссылка на макет для скачивания указана в разделе «Дизайн» ниже.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Технологии
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **React 19** и **TypeScript** - строгая типизация во всём проекте.
+- **Vite** - сборка и режим разработки.
+- **React Router** - маршрутизация (страница входа и защищённая страница товаров).
+- **Zustand** - состояние приложения (авторизация, товары, тосты). Лёгкий стейт-менеджер без лишней обвязки, удобен для такого объёма функциональности.
+- **Axios** - HTTP-запросы к API.
+- **CSS-модули** - стили компонентов без глобальных конфликтов.
+
+Остальные зависимости (например, ESLint) используются для качества кода и разработки. Приложение рассчитано на работу в актуальной версии Google Chrome.
+
+## Запуск
+
+Убедитесь, что установлены Node.js и npm (или yarn/pnpm).
+
+```bash
+# Установка зависимостей
+npm install
+
+# Режим разработки (локальный сервер с горячей перезагрузкой)
+npm run dev
+
+# Сборка для продакшена
+npm run build
+
+# Просмотр собранной версии
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+После запуска `npm run dev` откройте в браузере адрес, который выведет Vite (обычно `http://localhost:5173`). Если токен авторизации не сохранён, откроется страница входа.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+## Функциональность
+
+### Авторизация
+
+- **Форма входа**: поля «Логин» и «Пароль» с проверкой на обязательность; при пустых полях показываются сообщения об ошибке.
+- **Ошибки API**: при неуспешном ответе от сервера под формой выводится текст ошибки (в том числе сообщение от API, если оно пришло).
+- **Запоминание сессии**:
+  - если отмечен чекбокс «Запомнить меня», токен сохраняется в `localStorage` - сессия сохраняется после закрытия браузера;
+  - если чекбокс не отмечен, токен хранится в `sessionStorage` - сессия сбрасывается при закрытии вкладки.
+
+Неавторизованный пользователь перенаправляется на страницу входа. После успешного входа происходит переход на страницу с товарами.
+
+### Страница товаров
+
+- **Список**: данные подгружаются из API (DummyJSON Products). Во время загрузки отображается прогресс-бар.
+- **Столбцы таблицы**: соответствуют макету Figma (наименование, вендор, артикул, рейтинг, цена и т.д.).
+- **Сортировка**: по клику на заголовок столбца данные сортируются по выбранному полю (например, цена, рейтинг). Повторный клик переключает порядок (по возрастанию / убыванию). Состояние сортировки сохраняется при переходах по страницам и при поиске.
+- **Поиск**: поле поиска с подсказкой «Найти». Запрос отправляется в API (DummyJSON Search); используется задержка ввода (debounce), чтобы не делать лишние запросы при наборе текста.
+- **Пагинация**: переключение страниц списка; количество элементов на странице фиксировано.
+- **Рейтинг**: если рейтинг товара ниже 3, значение в таблице подсвечивается красным цветом.
+- **Добавление товара**: кнопка «Добавить» открывает модальное окно с формой. Можно указать наименование, цену, вендор, артикул (и при необходимости изображение). Сохранение выполняется только на стороне интерфейса (новый товар добавляется в текущий список в памяти); запрос на сохранение в API по заданию не реализуется. После успешного добавления показывается Toast-уведомление.
+
+
+
+## API
+
+- **Товары**: [DummyJSON Products](https://dummyjson.com/docs/products) - получение списка и пагинация.
+- **Поиск**: [DummyJSON Products Search](https://dummyjson.com/docs/products#search) - поиск по запросу.
+- **Авторизация**: [DummyJSON Auth](https://dummyjson.com/docs/auth) - вход по логину и паролю, в ответ приходит токен.
+
+Все запросы идут на `https://dummyjson.com`.
+
+
+
+## Дизайн
+
+Интерфейс реализован по макету в Figma:
+
+- Экран авторизации;
+- Страница с товарами (таблица, поиск, кнопки, пагинация).
+
+Ссылка для скачивания макета:  
+[https://drive.google.com/file/d/1_AlUzuPv7tHzd1Ri13lFICv2We24xGpm/view?usp=sharing]
+
+
+## Структура проекта
+
+- `src/features/auth/` - авторизация: API, хранилище состояния (Zustand), форма входа, защищённый маршрут.
+- `src/features/products/` - товары: API, типы, хранилище (список, поиск, сортировка, пагинация, добавление), страница со таблицей и модальное окно добавления.
+- `src/shared/` - общие компоненты (кнопка, поле ввода, чекбокс, таблица, пагинация, Toast) и утилиты.
+- `src/pages/` - страницы приложения (например, главная со списком товаров).
+- `src/assets/` - изображения и иконки.
+
+Роутинг и подключение глобальных стилей настроены в `App.tsx` и `main.tsx`.
