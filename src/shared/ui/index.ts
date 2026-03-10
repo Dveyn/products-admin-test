@@ -1,3 +1,6 @@
 export { Button } from './Button/Button'
 export { Input } from './Input/Input'
 export { Checkbox } from './Checkbox/Checkbox'
+export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from './Table/Table'
+export { Pagination } from './Pagination/Pagination'
+export { Toast } from './Toast/Toast'

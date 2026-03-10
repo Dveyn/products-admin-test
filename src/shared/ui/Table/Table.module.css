@@ -1,0 +1,32 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', sans-serif;
+}
+
+.thead .tr {
+  border-bottom: 1px solid #EDEDED;
+}
+
+.th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.tbody .tr {
+  border-bottom: 1px solid #EDEDED;
+}
+
+.tbody .tr:hover {
+  background-color: #F9F9F9;
+}
+
+.td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #232323;
+  vertical-align: middle;
+}

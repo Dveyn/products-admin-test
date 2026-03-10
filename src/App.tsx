@@ -4,6 +4,7 @@ import { LoginForm } from './features/auth/ui/LoginForm'
 import { ProtectedRoute } from './features/auth/ui/ProtectedRoute'
 import { useAuthStore } from './features/auth/store/auth.store'
 import { HomePage } from './pages/HomePage'
+import { Toast } from './shared/ui'
 import './App.css'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Toast />
     </BrowserRouter>
   )
 }
