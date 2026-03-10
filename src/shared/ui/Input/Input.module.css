@@ -1,0 +1,43 @@
+.input {
+  background-color: #FFFFFF;
+  border: 1.5px solid #EDEDED;
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+  padding: 16px 14px;
+  width: 100%;
+  padding: 16px 42px;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.icon {
+  font-size: 24px;
+  color: #9ca3af;
+  position: absolute;
+  left: 14px;
+}
+
+.rightIcon {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #9ca3af;
+  position: absolute;
+  right: 14px;
+}
+
+.error {
+  color: #FF0000;
+}
+
+.required {
+  color: #FF0000;
+}
